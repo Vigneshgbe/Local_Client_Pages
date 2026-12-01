@@ -8,82 +8,62 @@
 <meta property="og:title" content="Tharun Ceylon Ride & Tours – Explore Sri Lanka, your way.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --or:#f26a0a; --or-d:#d95a00; --ink:#1c1a17; --mut:#5b534b;
-  --cream:#fbf5ed; --line:#eadfd1;
-}
+:root{--or:#f26a0a;--or-d:#d95a00;--ink:#1c1a17;--mut:#5b534b;--cream:#fbf5ed;--line:#eadfd1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
 .wrap{width:min(1200px,94%);margin:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,245,237,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,245,237,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo img{height:62px;width:auto;mix-blend-mode:multiply}
-.logo .txt{font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;line-height:1.1;display:none}
+.logo{display:flex;align-items:center}
+.logo img{height:64px;width:auto;mix-blend-mode:multiply;display:block}
+.logo .txt{display:none;font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;line-height:1.1}
 .logo .txt small{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.6rem;letter-spacing:.3em;color:var(--or)}
 .logo.noimg .txt{display:block}
 .links{display:flex;gap:34px;align-items:center;font-family:'Playfair Display',serif;font-weight:500;font-size:1rem}
-.links a{position:relative;padding:6px 0}
+.links a:not(.btn){position:relative;padding:6px 0}
 .links a.act{color:var(--or)}
 .links a.act::after,.links a:not(.btn):hover::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--or)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#fff;padding:13px 28px;border-radius:50px;font-family:'Playfair Display',serif;font-weight:500;font-size:1rem;border:0;cursor:pointer;transition:.25s;box-shadow:0 10px 26px rgba(242,106,10,.32)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#fff;padding:13px 26px;border-radius:50px;font-family:'Playfair Display',serif;font-weight:500;font-size:1rem;border:0;cursor:pointer;transition:.25s;box-shadow:0 10px 26px rgba(242,106,10,.3)}
 .btn:hover{background:var(--or-d);transform:translateY(-2px)}
 .btn svg{width:18px;height:18px}
 .menu-btn{display:none;background:none;border:0;font-size:1.8rem;color:var(--ink);cursor:pointer}
 
-/* hero */
-.hero{position:relative;min-height:600px;height:78vh;max-height:720px;margin-top:78px;display:flex;align-items:center;overflow:hidden;
-  background:
-    radial-gradient(circle at 78% 22%,#ffe7a8 0,transparent 32%),
-    linear-gradient(180deg,#f7e3c5 0%,#cfe0c3 45%,#4f8a3d 70%,#2f5e2a 100%)}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,242,.72) 0%,rgba(255,250,242,.35) 38%,transparent 62%)}
-.hero-in{position:relative;z-index:2}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.08;font-weight:700;font-style:italic;max-width:640px}
-.hero h1 em{color:var(--or);display:block}
-.hero h1 em::after{content:"";display:block;width:84px;height:3px;background:var(--or);margin-top:14px;border-radius:2px}
-.hero p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.05rem,2vw,1.35rem);margin:22px 0 30px;color:var(--ink)}
+/* hero (banner image already contains headline + button) */
+.hero{margin-top:78px;overflow:hidden;background:#e9dcc6}
+.hero-inner{position:relative;width:100%;margin:auto;max-width:1600px}
+.hero-inner img{display:block;width:100%;height:auto}
+.hero-hit{position:absolute;left:5.4%;top:66.5%;width:20.2%;height:15.5%;border-radius:50px;z-index:2}
+.hero-hit:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
-/* explore */
-.explore{position:relative;z-index:3;padding:26px 0 36px;background:var(--cream)}
+/* explore cards (images already contain icon, label and arrow) */
+.explore{padding:30px 0 34px;background:var(--cream)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;cursor:pointer;display:block;border:0;text-align:left;color:#fff;font:inherit;background:#2c3a2a;box-shadow:0 14px 34px rgba(28,26,23,.14);transition:.35s}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(28,26,23,.22)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}
-.card:hover img{transform:scale(1.06)}
-.card.c1{background:linear-gradient(180deg,#7fc8ea 0%,#9fdcec 45%,#e8d7ad 70%,#d9bf8a 100%)}
-.card.c2{background:linear-gradient(180deg,#8fc3ea 0%,#c7dfe6 40%,#6d9a55 70%,#3c6a35 100%)}
-.card.c3{background:linear-gradient(135deg,#caa77a,#a98456)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.72) 100%)}
-.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;padding:20px 24px}
-.cap .ic{color:var(--or);display:grid;place-items:center;padding-right:14px;border-right:1px solid rgba(255,255,255,.4)}
-.cap .ic svg{width:26px;height:26px}
-.cap h3{flex:1;font-size:clamp(1.05rem,1.8vw,1.4rem);font-weight:500}
-.cap .ar{width:24px;height:24px;transition:.3s}
-.card:hover .ar{transform:translateX(5px)}
-
+.card{display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(28,26,23,.15);transition:.35s;position:relative;font:inherit}
+.card img{display:block;width:100%;height:auto;transition:.6s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(28,26,23,.24)}
+.card:hover img{transform:scale(1.05)}
+.card:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .note{margin-top:30px;display:flex;align-items:center;gap:20px;color:var(--mut);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase}
 .note::before,.note::after{content:"";flex:1;height:1px;background:#9aa0a6;opacity:.6}
 .note[hidden]{display:none}
 
-/* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:.8s}
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:900px){
   .nav-in{height:68px}
-  .logo img{height:50px}
-  .hero{margin-top:68px;height:auto;min-height:540px;padding:60px 0}
-  .hero::after{background:linear-gradient(180deg,rgba(255,250,242,.8) 0%,rgba(255,250,242,.4) 60%,transparent 100%)}
+  .logo img{height:52px}
+  .hero{margin-top:68px}
+  /* keep the baked-in headline readable on phones: show the left half of the banner */
+  .hero-inner{width:200%;max-width:none}
   .cards{grid-template-columns:1fr}
-  .card{aspect-ratio:16/9}
   .menu-btn{display:block}
   .links{position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:22px 5%;gap:18px;display:none;border-bottom:1px solid var(--line)}
   .links.open{display:flex}
@@ -96,7 +76,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,245,237,.94);
 <nav>
   <div class="wrap nav-in">
     <a href="#home" class="logo" id="logo">
-      <img src="assets/logo.png" alt="Tharun Ceylon Ride & Tours logo" id="logoImg">
+      <img id="logoImg" alt="Tharun Ceylon Ride & Tours logo">
       <span class="txt">THARUN CEYLON<small>RIDE &amp; TOURS</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
@@ -116,42 +96,24 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,245,237,.94);
 </nav>
 
 <header class="hero" id="home">
-  <img class="bg" src="assets/hero-banner.jpg" alt="Tea hills and a winding road in Sri Lanka" onerror="this.remove()" fetchpriority="high">
-  <div class="wrap hero-in rv">
-    <h1>Explore <em>Sri Lanka,</em> your way.</h1>
-    <p>Memorable journeys and experiences made simple.</p>
-    <a href="#explore" class="btn">Explore Journeys
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+  <h1 class="sr">Explore Sri Lanka, your way. Memorable journeys and experiences made simple.</h1>
+  <div class="hero-inner">
+    <img id="heroImg" alt="Explore Sri Lanka, your way – a Tharun Ceylon tour van on a road through misty tea hills at sunrise" fetchpriority="high">
+    <a class="hero-hit" href="#explore" aria-label="Explore Journeys"></a>
   </div>
 </header>
 
 <section class="explore" id="explore">
   <div class="wrap">
     <div class="cards">
-      <button class="card c1 rv" data-wa="Hi, I'd like to know about destinations you cover in Sri Lanka.">
-        <img src="assets/destinations.jpg" alt="Sri Lankan beach with palm trees" loading="lazy" onerror="this.remove()">
-        <div class="cap">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <h3>Discover Destinations</h3>
-          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </div>
+      <button class="card rv" data-wa="Hi, I'd like to know about destinations you cover in Sri Lanka." aria-label="Discover Destinations">
+        <img data-img="destinations" alt="Discover Destinations – Sri Lankan beach with palm trees" loading="lazy">
       </button>
-      <button class="card c2 rv" data-wa="Hi, I'd like to know about your travel experiences and tour options.">
-        <img src="assets/experiences.jpg" alt="Sigiriya rock fortress" loading="lazy" onerror="this.remove()">
-        <div class="cap">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-          <h3>Travel Experiences</h3>
-          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </div>
+      <button class="card rv" data-wa="Hi, I'd like to know about your travel experiences and tour options." aria-label="Travel Experiences">
+        <img data-img="experiences" alt="Travel Experiences – Sigiriya rock fortress" loading="lazy">
       </button>
-      <button class="card c3 rv" data-wa="Hi, I'd like to plan a trip and get a quote.">
-        <img src="assets/plan.jpg" alt="Planning a trip with a map of Sri Lanka" loading="lazy" onerror="this.remove()">
-        <div class="cap">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-          <h3>Plan &amp; Enquire</h3>
-          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </div>
+      <button class="card rv" data-wa="Hi, I'd like to plan a trip and get a quote." aria-label="Plan and Enquire">
+        <img data-img="plan" alt="Plan &amp; Enquire – planning a trip with a map of Sri Lanka" loading="lazy">
       </button>
     </div>
     <div class="note" id="note">Website concept preview</div>
@@ -159,12 +121,26 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,245,237,.94);
 </section>
 
 <script>
-// ===== CONFIG – REPLACE =====
+// ===== CONFIG – EDIT HERE =====
 const CFG = {
-  whatsapp: "",        // e.g. "94771234567" (country code, no + or spaces)
-  showPreviewNote: true // set false for the live site
+  whatsapp: "",          // e.g. "94771234567" (country code, no + or spaces)
+  showPreviewNote: true, // set false on the final live site
+  images: {              // match these to your saved file names / extensions
+    logo:         "assets/logo.png",
+    hero:         "assets/hero-banner.png",
+    destinations: "assets/card-destinations.png",
+    experiences:  "assets/card-experiences.png",
+    plan:         "assets/card-plan.png"
+  }
 };
-// ============================
+// ==============================
+
+const $ = id => document.getElementById(id);
+$('logoImg').src = CFG.images.logo;
+$('heroImg').src = CFG.images.hero;
+document.querySelectorAll('[data-img]').forEach(i => i.src = CFG.images[i.dataset.img]);
+$('logoImg').addEventListener('error', function(){ this.remove(); $('logo').classList.add('noimg'); });
+$('note').hidden = !CFG.showPreviewNote;
 
 const waLink = t => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('[data-wa]').forEach(el => el.addEventListener('click', e => {
@@ -172,17 +148,11 @@ document.querySelectorAll('[data-wa]').forEach(el => el.addEventListener('click'
   if (!CFG.whatsapp) { alert("WhatsApp number is not configured yet."); return; }
   window.open(waLink(el.dataset.wa), '_blank');
 }));
-document.getElementById('note').hidden = !CFG.showPreviewNote;
 
-// logo fallback to text if image is missing
-document.getElementById('logoImg').addEventListener('error', function(){ this.remove(); document.getElementById('logo').classList.add('noimg'); });
-
-// mobile menu
-const links = document.getElementById('links');
-document.getElementById('menuBtn').onclick = () => links.classList.toggle('open');
+const links = $('links');
+$('menuBtn').onclick = () => links.classList.toggle('open');
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-// reveal
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
